@@ -1,7 +1,4 @@
-#  Clothing E-Commerce Platform
-=======
 # 👗 Clothing E-Commerce Platform
->>>>>>> e9cae99 (docs: update fix Docker setup, add Reverb config)
 
 An e-commerce platform built with **Laravel** for browsing clothing and managing products and orders, with a **local Arabic chat assistant** that works without any external API.
 
@@ -12,10 +9,7 @@ An e-commerce platform built with **Laravel** for browsing clothing and managing
 - [Tech Stack](#tech-stack)
 - [Requirements](#requirements)
 - [Quick Start with Docker](#quick-start-with-docker)
-<<<<<<< HEAD
-=======
 - [Troubleshooting](#troubleshooting)
->>>>>>> e9cae99 (docs: update fix Docker setup, add Reverb config)
 - [Local Setup without Docker](#local-setup-without-docker)
 - [Database and Demo Data](#database-and-demo-data)
 - [Testing](#testing)
@@ -27,7 +21,7 @@ An e-commerce platform built with **Laravel** for browsing clothing and managing
 
 ## Overview
 
-The assistant helps users:
+Customers can browse clothing, manage their cart and place orders, while admins manage products, orders and analytics. A built-in assistant helps users:
 
 - Search for products.
 - Get size and outfit suggestions.
@@ -60,10 +54,7 @@ The assistant helps users:
 
 - Docker Engine or Docker Desktop.
 - Docker Compose.
-- Ports `8000` and `8080` available.
-=======
 - Ports `8000` and `8081` available on your machine (both can be changed in `docker-compose.yml`).
->>>>>>> e9cae99 (docs: update fix Docker setup, add Reverb config)
 
 **For local setup without Docker:**
 
@@ -108,11 +99,6 @@ docker compose up -d --build
 docker compose exec app php artisan migrate --force
 ```
 
-**5. Open the app:**
-
-- Application: <http://localhost:8000>
-- Reverb WebSocket: port `8080`
-=======
 **5. (Optional, development only) Add demo data:**
 
 ```bash
@@ -127,7 +113,6 @@ docker compose exec app php artisan db:seed --force
 - Reverb WebSocket: port `8081` on your machine (forwarded to `8080` inside the container)
 
 > If port `8081` or `8000` is already in use, change only the first number in `docker-compose.yml`, for example `"8082:8080"`. Do not change `REVERB_PORT` (the second number, inside the container).
->>>>>>> e9cae99 (docs: update fix Docker setup, add Reverb config)
 
 ### Useful Commands
 
@@ -145,9 +130,7 @@ docker compose down
 > docker compose down -v
 > ```
 
-
-=======
-### Troubleshooting
+## Troubleshooting
 
 **`npm ci` fails because `package-lock.json` is out of sync:**
 Run `npm install` on your machine, then rebuild. If the error persists, it may be caused by an npm version mismatch between your machine and the `node` image in Docker; install the missing package explicitly or upgrade npm inside the `Dockerfile`.
@@ -164,7 +147,6 @@ bootstrap/cache/*.php
 
 You can also add `RUN rm -f bootstrap/cache/*.php` to the `Dockerfile` after `COPY . .`.
 
->>>>>>> e9cae99 (docs: update fix Docker setup, add Reverb config)
 ## Local Setup without Docker
 
 ```bash
@@ -190,15 +172,12 @@ php artisan db:seed
 php artisan migrate:fresh --seed
 ```
 
-
-=======
 Inside Docker, run the commands through the container with `--force`:
 
 ```bash
 docker compose exec app php artisan migrate:fresh --seed --force
 ```
 
->>>>>>> e9cae99 (docs: update fix Docker setup, add Reverb config)
 `DatabaseSeeder` currently creates two demo accounts:
 
 | Account | Email | Password | Role |
@@ -312,8 +291,4 @@ Do not commit these files or values to the repository:
 - Reverb secrets
 - Docker Hub passwords
 
-
 Use **GitHub Actions Secrets** in the workflow and runtime secrets on the server.
-=======
-Use **GitHub Actions Secrets** in the workflow and runtime secrets on the server.
->>>>>>> e9cae99 (docs: update fix Docker setup, add Reverb config)
